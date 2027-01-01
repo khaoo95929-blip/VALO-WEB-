@@ -293,9 +293,9 @@ document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>
 (async()=>{let W=[];try{if(db)W=(await db.from('works').select('*').order('id',{ascending:false})).data||[];else W=JSON.parse(localStorage.getItem('valo_works'))||[]}catch(e){}
 if(!W.length)return;document.getElementById('soon').hidden=true;const box=document.getElementById('works'),ch=document.getElementById('chips');
 const el=(t,p={})=>Object.assign(document.createElement(t),p),ok=u=>/^https:\/\//.test(u||'');
-const show=c=>{box.replaceChildren(...W.filter(w=>!c||w.cat==c).map(w=>{const a=el('a',{target:'_blank',rel:'noopener'});if(ok(w.link))a.href=w.link;if(ok(w.img))a.append(el('img',{src:w.img,alt:w.title,className:'th'}));a.append(el('h3',{textContent:w.title}));return a}));
+const show=c=>{box.replaceChildren(...W.filter(w=>!c||w.cat==c).map(w=>{const a=el('a',{target:'_blank',rel:'noopener'});if(ok(w.link))a.href=w.link;if(/^(https:\/\/|data:image\/)/.test(w.img||''))a.append(el('img',{src:w.img,alt:w.title,className:'th'}));a.append(el('h3',{textContent:w.title}));return a}));
 [...ch.children].forEach(b=>b.classList.toggle('on',b.dataset.c==c))};
 ['',...new Set(W.map(w=>w.cat))].forEach(c=>{const b=el('button',{type:'button',textContent:c||'الكل',onclick:()=>show(c)});b.dataset.c=c;ch.append(b)});show('')})()</script><script>
 (async()=>{if(!db)return;const S=((await db.from('services').select('*').order('created_at')).data||[]).reverse();if(!S.length)return;
 const el=(t,p={})=>Object.assign(document.createElement(t),p);
-document.querySelector('#services .grid').replaceChildren(...S.map(s=>{const c=el('div');if(/^https:\/\//.test(s.img||''))c.append(el('img',{src:s.img,alt:s.title}));c.append(el('h3',{textContent:s.title}),el('p',{textContent:s.desc}));return c}))})()</script></body></html>
+document.querySelector('#services .grid').replaceChildren(...S.map(s=>{const c=el('div');if(/^(https:\/\/|data:image\/)/.test(s.img||''))c.append(el('img',{src:s.img,alt:s.title}));c.append(el('h3',{textContent:s.title}),el('p',{textContent:s.desc}));return c}))})()</script></body></html>
